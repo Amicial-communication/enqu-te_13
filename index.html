@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3E5A7F">
+<title>Au-delà du métier · Amicial</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Questionnaire">
+<style>
+/* Charte Amicial : bleu Oregon #3E5A7F, mandarine #F29559, bleu clair #C7E0E4.
+   Polices système : rien n'est chargé depuis un service externe. */
+:root{
+  --bg:#F4F7F9; --card:#FFFFFF; --ink:#1D2833; --muted:#4F5F70; --line:#D2DCE4;
+  --brand:#3E5A7F; --brand-ink:#FFFFFF; --accent:#F29559; --soft:#E6F0F2;
+  --focus:#F29559;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A22; --card:#1B2631; --ink:#EEF2F5; --muted:#B4C0CC; --line:#2E3C4A;
+    --brand:#7FA3CC; --brand-ink:#0F1720; --soft:#22313F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A22; --card:#1B2631; --ink:#EEF2F5; --muted:#B4C0CC; --line:#2E3C4A;
+  --brand:#7FA3CC; --brand-ink:#0F1720; --soft:#22313F;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font:18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Open Sans", Arial, sans-serif}
+/* Le logo se pose toujours sur fond blanc */
+.bar{background:#FFFFFF; border-bottom:1px solid #D2DCE4;
+  padding:calc(12px + env(safe-area-inset-top)) 20px 12px; display:flex; align-items:center; justify-content:center}
+.bar img{height:34px; width:auto; display:block}
+main{max-width:520px; margin:0 auto; padding:24px 16px calc(32px + env(safe-area-inset-bottom))}
+.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 20px; margin-bottom:16px}
+.kicker{margin:0 0 6px; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand)}
+h1{margin:0 0 10px; font-size:1.75rem; line-height:1.2}
+h2{margin:0 0 6px; font-size:1.1rem; line-height:1.3}
+p{margin:0 0 14px}
+.facts{list-style:none; margin:0 0 20px; padding:0; display:grid; gap:8px}
+.facts li{display:flex; gap:10px; align-items:center; font-size:1rem}
+.facts li::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:var(--accent)}
+.btn{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:58px; padding:14px 18px;
+  border-radius:14px; font-weight:700; font-size:1.05rem; text-decoration:none; text-align:center}
+.btn svg{width:22px; height:22px; flex:none}
+.primary{background:var(--brand); color:var(--brand-ink)}
+.secondary{background:transparent; color:var(--brand); border:2px solid var(--brand)}
+.btn:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+.muted{color:var(--muted); font-size:.95rem}
+.note{background:var(--soft); border-radius:14px; padding:14px 16px; font-size:.95rem; color:var(--ink)}
+.closed{text-align:center}
+.closed .big{font-size:2.4rem; line-height:1; margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="bar"><img src="logo-amicial.png" alt="Amicial" width="141" height="34"></header>
+
+<main>
+  <div id="open">
+    <section class="card">
+      <p class="kicker">Questionnaire des équipes</p>
+      <h1>Au-delà du métier</h1>
+      <p>Vous connaissez mieux que personne les personnes chez qui vous intervenez. Dites-nous ce que vous voyez sur le terrain et ce que vous aimez faire avec elles.</p>
+      <ul class="facts">
+        <li>5 minutes</li>
+        <li>Anonyme : ni nom, ni matricule</li>
+        <li>Pas de bonne ou de mauvaise réponse</li>
+      </ul>
+      <a class="btn primary" id="lien-questionnaire" href="#">
+        Répondre au questionnaire
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="muted" id="echeance" hidden style="margin:12px 0 0; text-align:center"></p>
+    </section>
+
+    <section class="card">
+      <h2>Vous avez répondu et souhaitez en parler ?</h2>
+      <p class="muted">Laissez vos coordonnées sur un formulaire séparé : vos réponses au questionnaire restent anonymes.</p>
+      <a class="btn secondary" id="lien-recontact" href="#">Laisser mes coordonnées</a>
+    </section>
+
+    <p class="note">Une question ? Parlez-en à votre coordinatrice ou à votre coordinateur de parcours.</p>
+  </div>
+
+  <section class="card closed" id="closed" hidden>
+    <svg class="big" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#F29559" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 auto 10px; display:block"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg>
+    <h1>Le questionnaire est terminé</h1>
+    <p>Merci pour vos réponses ! Nous vous partagerons ce que nous avons appris début 2027.</p>
+  </section>
+</main>
+
+<script>
+/* ===== À régler avant la mise en ligne ===== */
+const LIENS = {
+  questionnaire: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=RDQOv2mwt063A5QHEWv3DNnbdnqBEfRGrYjKVagYF_ZUREVSVUMxVUw2VkZaV1g5OEo0UTNUNFdZVi4u",
+  recontact: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=RDQOv2mwt063A5QHEWv3DNnbdnqBEfRGrYjKVagYF_ZUQzZKVDVSSTY3NzZMREc3MDVGRVNHT0MwTy4u"
+};
+/* Dernier jour pour répondre, au format AAAA-MM-JJ (laisser vide tant que la date n'est pas fixée).
+   Le lendemain, la page affiche « Le questionnaire est terminé ». */
+const DERNIER_JOUR = "";
+/* =========================================== */
+
+document.getElementById("lien-questionnaire").href = LIENS.questionnaire;
+document.getElementById("lien-recontact").href = LIENS.recontact;
+
+if (DERNIER_JOUR) {
+  const fin = new Date(DERNIER_JOUR + "T23:59:59");
+  if (!isNaN(fin)) {
+    if (new Date() > fin) {
+      document.getElementById("open").hidden = true;
+      document.getElementById("closed").hidden = false;
+    } else {
+      const el = document.getElementById("echeance");
+      el.textContent = "Ouvert jusqu'au " + new Intl.DateTimeFormat("fr-FR", {weekday:"long", day:"numeric", month:"long"}).format(fin) + " inclus";
+      el.hidden = false;
+    }
+  }
+}
+</script>
+</body>
+</html>
